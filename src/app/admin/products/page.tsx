@@ -690,7 +690,7 @@ const handleDeleteSize = async (sizeId: string) => {
               </div>
 
               {/* ✅ ADD THIS ENTIRE STOCK INPUT FIELD */}
-              <div>
+              {/* <div>
                 <label className="block text-sm font-medium text-amber-900 mb-2">
                   Stock Quantity *
                 </label>
@@ -707,7 +707,7 @@ const handleDeleteSize = async (sizeId: string) => {
                 <p className="text-xs text-amber-600 mt-1">
                   Set to 0 to mark this product as sold out
                 </p>
-              </div>
+              </div> */}
 
               <div>
                 <label className="block text-sm font-semibold text-amber-900 mb-2">

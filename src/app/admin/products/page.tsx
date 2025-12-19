@@ -23,7 +23,9 @@ interface Product {
     id: string;                
     name: string;          
     color: string     
-  } | null;                
+  } | null;
+  calculated_stock?: number;  // Total stock from sizes or product stock
+  has_sizes?: boolean;  // Whether product has active sizes
 }
 
 interface ProductSize {
@@ -532,13 +534,16 @@ const handleDeleteSize = async (sizeId: string) => {
                         {product.is_active ? 'Active' : 'Inactive'}
                       </span>
                       <span className={`px-2 py-1 text-xs rounded-full font-medium ${
-                        product.stock === 0 
+                        (product.calculated_stock ?? product.stock) === 0 
                           ? 'bg-red-100 text-red-800' 
-                          : product.stock < 10 
+                          : (product.calculated_stock ?? product.stock) < 10 
                             ? 'bg-yellow-100 text-yellow-800' 
                             : 'bg-blue-100 text-blue-800'
                       }`}>
-                        Stock: {product.stock}
+                        Stock: {product.calculated_stock ?? product.stock}
+                        {product.has_sizes && (
+                          <span className="ml-1 text-xs opacity-75"></span>
+                        )}
                       </span>
                       {/* ✅ MOVED HERE - Category badge now in top-right corner */}
                       

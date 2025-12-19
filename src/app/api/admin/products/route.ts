@@ -28,6 +28,11 @@ export async function GET() {
           id,
           name,
           color
+        ),
+        product_sizes (
+          id,
+          stock,
+          is_active
         )
       `)
       .order('display_order', { ascending: true });
@@ -40,9 +45,35 @@ export async function GET() {
       );
     }
 
+    // Calculate total stock from sizes if sizes exist, otherwise use product stock
+    const productsWithCalculatedStock = data?.map((product: any) => {
+      const sizes = product.product_sizes || [];
+      const hasActiveSizes = sizes.some((size: any) => size.is_active);
+      
+      if (hasActiveSizes && sizes.length > 0) {
+        // Calculate total stock from all active sizes
+        const totalStock = sizes
+          .filter((size: any) => size.is_active)
+          .reduce((sum: number, size: any) => sum + (size.stock || 0), 0);
+        
+        return {
+          ...product,
+          calculated_stock: totalStock,
+          has_sizes: true,
+        };
+      } else {
+        // Use product's own stock if no active sizes
+        return {
+          ...product,
+          calculated_stock: product.stock || 0,
+          has_sizes: false,
+        };
+      }
+    });
+
     return NextResponse.json({
       success: true,
-      data,
+      data: productsWithCalculatedStock,
     });
   } catch (error) {
     console.error('API error:', error);
